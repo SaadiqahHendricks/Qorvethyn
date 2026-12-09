@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Qorvethyn | Memory</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <img src="{{ url_for('static', filename='logo.png') }}"
+                     alt="Qorvethyn Logo"
+                     class="brand-logo">
+
+                <span class="brand-name">QORVETHYN</span>
+
+            </div>
+
+            <button class="new-chat-button"
+                    onclick="window.location.href='/'">
+
+                <span>+</span>
+                Back to chat
+
+            </button>
+
+            <nav class="navigation">
+
+                <p class="navigation-heading">WORKSPACE</p>
+
+                <button class="navigation-item"
+                        onclick="window.location.href='/'">
+
+                    <span class="navigation-icon">◈</span>
+                    Chat
+
+                </button>
+
+                <button class="navigation-item active">
+
+                    <span class="navigation-icon">◇</span>
+                    Memory
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <div class="status-indicator"></div>
+
+                <div class="status-information">
+
+                    <span class="status-title">Qorvethyn</span>
+
+                    <span class="status-description">
+                        Personal AI Assistant
+                    </span>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+
+                    <span>Workspace</span>
+
+                    <span class="topbar-divider">/</span>
+
+                    <span class="current-page">Memory</span>
+
+                </div>
+
+                <div class="topbar-version">
+                    VERSION 0.1.0
+                </div>
+
+            </header>
+
+
+            <section class="memory-workspace">
+
+                <div class="memory-heading">
+
+                    <div>
+
+                        <p class="welcome-label">
+                            QORVETHYN KNOWLEDGE
+                        </p>
+
+                        <h1>Memory <span>Library</span></h1>
+
+                        <p class="memory-description">
+                            Manage the information Qorvethyn remembers.
+                        </p>
+
+                    </div>
+
+                    <button class="memory-add-button"
+                            id="addMemoryButton">
+
+                        + Add memory
+
+                    </button>
+
+                </div>
+
+
+                <!-- Search -->
+                <div class="memory-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="memorySearch"
+                        placeholder="Search your memories..."
+                        aria-label="Search memories">
+
+                </div>
+
+
+                <!-- Memory statistics -->
+                <div class="memory-statistics">
+
+                    <div class="memory-stat-card">
+
+                        <span class="memory-stat-label">
+                            TOTAL MEMORIES
+                        </span>
+
+                        <span class="memory-stat-number"
+                              id="memoryCount">
+                            0
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Memory list -->
+                <div class="memory-list"
+                     id="memoryList">
+
+                    <p class="memory-loading">
+                        Loading memories...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add/Edit Memory Window -->
+    <div class="memory-modal"
+         id="memoryModal">
+
+        <div class="memory-modal-content">
+
+            <div class="memory-modal-heading">
+
+                <h2 id="modalTitle">Add a memory</h2>
+
+                <button id="closeMemoryModal"
+                        aria-label="Close">
+                    ×
+                </button>
+
+            </div>
+
+
+            <label for="memoryText">
+                Memory
+            </label>
+
+            <textarea
+                id="memoryText"
+                placeholder="What should Qorvethyn remember?"
+                maxlength="500">
+            </textarea>
+
+
+            <label for="memoryCategory">
+                Category
+            </label>
+
+            <select id="memoryCategory">
+
+                <option value="personal">Personal</option>
+
+                <option value="preferences">Preferences</option>
+
+                <option value="projects">Projects</option>
+
+                <option value="general">General</option>
+
+            </select>
+
+
+            <p class="memory-form-message"
+               id="memoryFormMessage">
+            </p>
+
+
+            <button class="memory-save-button"
+                    id="saveMemoryButton">
+
+                Save memory
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/memory.js') }}"></script>
+
+</body>
+</html>

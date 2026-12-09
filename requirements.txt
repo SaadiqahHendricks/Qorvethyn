@@ -1,0 +1,15 @@
+
+# Loads private API keys and settings from the .env file.
+python-dotenv
+
+# Official Google Gemini API SDK.
+google-genai
+
+# Lightweight Python web application framework.
+flask
+
+# Reads text from PDF documents.
+pypdf
+
+# Reads text from Microsoft Word documents (.docx).
+python-docx

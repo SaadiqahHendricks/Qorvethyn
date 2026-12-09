@@ -1,0 +1,1180 @@
+
+/* ============================================
+   QORVETHYN - MAIN STYLESHEET
+   ============================================ */
+
+
+/* ============================================
+   1. BRAND COLOURS AND GLOBAL SETTINGS
+   ============================================ */
+
+:root {
+    --background: #12060A;
+    --flare: #FF3B5C;
+    --garnet: #D4112F;
+    --wine: #9A0C26;
+    --oxblood: #5E0A1B;
+    --rose-mist: #FFE3E7;
+
+    --panel: #190A10;
+    --panel-light: #210D15;
+    --border: rgba(255, 227, 231, 0.09);
+    --muted: #A58D94;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--background);
+    color: var(--rose-mist);
+    font-family: Arial, Helvetica, sans-serif;
+
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ============================================
+   2. MAIN APPLICATION LAYOUT
+   ============================================ */
+
+.app-container {
+    display: flex;
+
+    height: 100vh;
+    width: 100%;
+
+    overflow: hidden;
+}
+
+
+/* ============================================
+   3. SIDEBAR
+   ============================================ */
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+
+    height: 100%;
+    min-height: 0;
+
+    background: #16080D;
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px 18px;
+
+    overflow-y: auto;
+    flex-shrink: 0;
+
+    z-index: 20;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--oxblood);
+    border-radius: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 42px;
+}
+
+/* Sidebar logo sizing */
+
+.brand-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--rose-mist);
+}
+
+.new-chat-button {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid rgba(255, 59, 92, 0.35);
+    border-radius: 9px;
+
+    background: rgba(212, 17, 47, 0.12);
+    color: var(--rose-mist);
+
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.new-chat-button:hover {
+    background: rgba(212, 17, 47, 0.25);
+    border-color: var(--flare);
+}
+
+.new-chat-button span {
+    margin-right: 10px;
+    color: var(--flare);
+    font-size: 18px;
+}
+
+.navigation {
+    margin-top: 38px;
+}
+
+.navigation-heading {
+    color: #806D73;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 0 0 15px 10px;
+}
+
+.navigation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px 12px;
+    margin-bottom: 6px;
+
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+
+    color: #B9A5AB;
+    text-align: left;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.navigation-item:hover,
+.navigation-item.active {
+    background: rgba(212, 17, 47, 0.15);
+    color: var(--rose-mist);
+}
+
+.navigation-item.active {
+    border-left: 2px solid var(--flare);
+}
+
+.navigation-icon {
+    color: var(--flare);
+    font-size: 17px;
+}
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: auto;
+    padding: 17px 8px 5px;
+
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.status-indicator {
+    width: 9px;
+    height: 9px;
+
+    background: #53C98B;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px rgba(83, 201, 139, 0.5);
+}
+
+.status-information {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.status-title {
+    font-size: 12px;
+    color: var(--rose-mist);
+}
+
+.status-description {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* ============================================
+   4. MAIN CONTENT
+   ============================================ */
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+    overflow: hidden;
+}
+
+
+/* ============================================
+   5. TOP BAR
+   ============================================ */
+
+.topbar {
+    height: 70px;
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    border-bottom: 1px solid var(--border);
+    background: rgba(18, 6, 10, 0.95);
+
+    flex-shrink: 0;
+}
+
+.topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #8D777F;
+    font-size: 12px;
+}
+
+.topbar-divider {
+    color: #51313B;
+}
+
+.current-page {
+    color: var(--rose-mist);
+}
+
+.topbar-version {
+    color: #806D73;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.menu-button {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: var(--rose-mist);
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+
+/* ============================================
+   6. CHAT WORKSPACE
+   ============================================ */
+
+.chat-workspace {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+    padding: 35px;
+
+    overflow: hidden;
+}
+
+.welcome-screen {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 40px 15px;
+
+    min-height: 0;
+}
+
+/* Welcome logo container */
+
+.welcome-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 140px;
+    height: 140px;
+
+    margin-bottom: 25px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    flex-shrink: 0;
+}
+
+/* Actual welcome logo image */
+
+.welcome-symbol img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    padding: 0;
+}
+
+.welcome-label {
+    color: var(--flare);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.welcome-screen h1 {
+    color: var(--rose-mist);
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.welcome-screen h1 span {
+    color: var(--flare);
+}
+
+.welcome-description {
+    max-width: 430px;
+
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ============================================
+   7. CHAT MESSAGES
+   ============================================ */
+
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    width: 100%;
+
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+
+    padding: 5px 8px 15px 0;
+}
+
+.messages-container::-webkit-scrollbar {
+    width: 5px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+    background: var(--oxblood);
+    border-radius: 10px;
+}
+
+.message {
+    flex-shrink: 0;
+
+    padding: 18px 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--panel);
+}
+
+.message-label {
+    margin-bottom: 10px;
+
+    color: var(--flare);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.message-content {
+    color: var(--rose-mist);
+    font-size: 14px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================
+   8. MESSAGE INPUT AREA
+   ============================================ */
+
+.chat-footer {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 20px 35px 25px;
+
+    flex-shrink: 0;
+}
+
+.message-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+
+    padding: 12px 14px;
+
+    background: var(--panel);
+    border: 1px solid rgba(255, 59, 92, 0.25);
+    border-radius: 12px;
+
+    transition: border-color 0.2s;
+}
+
+.message-box:focus-within {
+    border-color: var(--flare);
+    box-shadow: 0 0 15px rgba(255, 59, 92, 0.08);
+}
+
+.message-box textarea {
+    flex: 1;
+    min-width: 0;
+
+    min-height: 28px;
+    max-height: 150px;
+
+    resize: none;
+    overflow-y: auto;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: var(--rose-mist);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.message-box textarea::placeholder {
+    color: #806D73;
+}
+
+.send-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--garnet);
+    color: white;
+
+    font-size: 23px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.send-button:hover {
+    background: var(--flare);
+    transform: translateY(-2px);
+}
+
+.send-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.input-disclaimer {
+    margin-top: 12px;
+
+    color: #806D73;
+    font-size: 10px;
+    text-align: center;
+}
+
+
+/* ============================================
+   9. MOBILE SIDEBAR OVERLAY
+   ============================================ */
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* ============================================
+   10. CONVERSATION HISTORY
+   ============================================ */
+
+.conversation-history {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    margin-top: 32px;
+}
+
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    overflow-y: auto;
+    max-height: 100%;
+
+    min-height: 0;
+    padding-right: 4px;
+}
+
+.conversation-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.conversation-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.conversation-list::-webkit-scrollbar-thumb {
+    background: var(--oxblood);
+    border-radius: 10px;
+}
+
+.conversation-item {
+    width: 100%;
+    padding: 11px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #B9A5AB;
+
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.conversation-item:hover {
+    background: rgba(212, 17, 47, 0.10);
+    color: var(--rose-mist);
+}
+
+.conversation-item.active {
+    background: rgba(212, 17, 47, 0.18);
+    border-color: rgba(255, 59, 92, 0.2);
+    color: var(--rose-mist);
+}
+
+.conversation-empty {
+    padding: 10px;
+
+    color: #806D73;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ============================================
+   11. MEMORY LIBRARY
+   ============================================ */
+
+.memory-workspace {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 45px 35px;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.memory-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.memory-heading h1 {
+    color: var(--rose-mist);
+    font-size: 30px;
+    font-weight: 500;
+
+    margin-bottom: 12px;
+}
+
+.memory-heading h1 span {
+    color: var(--flare);
+}
+
+.memory-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.memory-add-button {
+    padding: 13px 18px;
+
+    border: 1px solid var(--garnet);
+    border-radius: 8px;
+
+    background: var(--garnet);
+    color: white;
+
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.memory-add-button:hover {
+    background: var(--flare);
+}
+
+.memory-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 14px 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--panel);
+}
+
+.memory-search span {
+    color: var(--flare);
+    font-size: 22px;
+}
+
+.memory-search input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--rose-mist);
+
+    font-size: 13px;
+}
+
+.memory-search input::placeholder {
+    color: #806D73;
+}
+
+.memory-statistics {
+    display: flex;
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.memory-stat-card {
+    min-width: 170px;
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--panel);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.memory-stat-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.memory-stat-number {
+    color: var(--flare);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.memory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.memory-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--panel);
+
+    transition: border-color 0.2s;
+}
+
+.memory-card:hover {
+    border-color: rgba(255, 59, 92, 0.4);
+}
+
+.memory-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.memory-card-text {
+    color: var(--rose-mist);
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+    margin-bottom: 12px;
+}
+
+.memory-card-category {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    border: 1px solid rgba(255, 59, 92, 0.25);
+    border-radius: 5px;
+
+    background: rgba(212, 17, 47, 0.12);
+    color: var(--flare);
+
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.memory-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.memory-action-button {
+    padding: 8px 11px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: var(--panel-light);
+    color: var(--rose-mist);
+
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.memory-action-button:hover {
+    border-color: var(--flare);
+    color: var(--flare);
+}
+
+.memory-delete-button:hover {
+    border-color: #E34B60;
+    color: #FF7184;
+}
+
+.memory-loading,
+.memory-empty {
+    padding: 35px 15px;
+
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+
+/* MEMORY ADD / EDIT WINDOW */
+
+.memory-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.memory-modal.active {
+    display: flex;
+}
+
+.memory-modal-content {
+    width: 100%;
+    max-width: 460px;
+
+    padding: 27px;
+
+    border: 1px solid rgba(255, 59, 92, 0.3);
+    border-radius: 12px;
+
+    background: #190A10;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.5);
+}
+
+.memory-modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.memory-modal-heading h2 {
+    color: var(--rose-mist);
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.memory-modal-heading button {
+    border: none;
+    background: transparent;
+
+    color: var(--muted);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.memory-modal-content label {
+    display: block;
+
+    margin: 18px 0 9px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.memory-modal-content textarea,
+.memory-modal-content select {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+
+    background: var(--background);
+    color: var(--rose-mist);
+
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.memory-modal-content textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.memory-modal-content textarea:focus,
+.memory-modal-content select:focus {
+    border-color: var(--flare);
+}
+
+.memory-form-message {
+    min-height: 20px;
+    margin-top: 12px;
+
+    color: var(--flare);
+    font-size: 11px;
+}
+
+.memory-save-button {
+    width: 100%;
+    padding: 13px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: var(--garnet);
+    color: white;
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.memory-save-button:hover {
+    background: var(--flare);
+}
+
+
+/* ============================================
+   12. TABLET AND MOBILE RESPONSIVENESS
+   ============================================ */
+
+@media (max-width: 768px) {
+
+    /* Sidebar becomes a slide-out menu */
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: -280px;
+
+        width: 260px;
+        height: 100vh;
+        min-height: 0;
+
+        overflow-y: auto;
+
+        transition: left 0.25s ease;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 15;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .topbar {
+        padding: 0 18px;
+        gap: 15px;
+    }
+
+    .topbar-version {
+        font-size: 8px;
+    }
+
+    .chat-workspace {
+        padding: 20px 15px;
+    }
+
+    .welcome-symbol {
+        width: 115px;
+        height: 115px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 26px;
+    }
+
+    .welcome-description {
+        font-size: 13px;
+    }
+
+    .chat-footer {
+        padding: 15px 15px 20px;
+    }
+
+    .message {
+        padding: 15px;
+    }
+
+    .conversation-history {
+        margin-top: 25px;
+    }
+
+    .conversation-list {
+        max-height: 35vh;
+    }
+
+    /* Memory page */
+
+    .memory-workspace {
+        padding: 25px 17px;
+    }
+
+    .memory-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .memory-heading h1 {
+        font-size: 25px;
+    }
+
+    .memory-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .memory-card-actions {
+        width: 100%;
+    }
+
+    .memory-action-button {
+        flex: 1;
+    }
+
+    .memory-stat-card {
+        width: 100%;
+    }
+
+    .memory-modal-content {
+        padding: 22px;
+    }
+}
+
+
+/* ============================================
+   13. SMALL MOBILE SCREENS
+   ============================================ */
+
+@media (max-width: 380px) {
+
+    .topbar-title {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .topbar-version {
+        display: none;
+    }
+
+    .welcome-symbol {
+        width: 95px;
+        height: 95px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 23px;
+    }
+
+    .memory-statistics {
+        flex-direction: column;
+    }
+}
+
+
+/* ============================================
+   14. CONVERSATION MANAGEMENT BUTTONS
+   ============================================ */
+
+.conversation-row {
+    flex-wrap: wrap;
+}
+
+.conversation-row .conversation-item {
+    flex-basis: 100%;
+}
+
+.conversation-action {
+    flex: 1;
+    min-width: 0;
+
+    padding: 6px 4px;
+    font-size: 10px;
+}
+
+/* ============================================
+   DOCUMENT ATTACHMENT BUTTON
+   ============================================ */
+
+.attach-file-button {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid var(--oxblood);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--rose-mist);
+    font-size: 23px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.attach-file-button:hover {
+    background: var(--oxblood);
+}
+
+.attach-file-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#attachmentStatus {
+    overflow-wrap: anywhere;
+}

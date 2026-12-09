@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Qorvethyn</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <img
+                    src="{{ url_for('static', filename='LogoSymbol.png') }}"
+                    alt="Qorvethyn Symbol"
+                    class="brand-logo">
+
+                <span class="brand-name">QORVETHYN</span>
+
+            </div>
+
+            <button class="new-chat-button" id="newChatButton">
+                <span>+</span>
+                New conversation
+            </button>
+
+            <nav class="navigation">
+
+                <p class="navigation-heading">WORKSPACE</p>
+
+                <button class="navigation-item active" id="chatNavigation">
+                    <span class="navigation-icon">◈</span>
+                    Chat
+                </button>
+
+                <button class="navigation-item" id="memoryNavigation">
+                    <span class="navigation-icon">◇</span>
+                    Memory
+                </button>
+
+                <button class="navigation-item" id="settingsNavigation">
+                    <span class="navigation-icon">⚙</span>
+                    Settings
+                </button>
+
+            </nav>
+
+            <section class="conversation-history">
+
+                <p class="navigation-heading">RECENT CONVERSATIONS</p>
+
+                <div class="conversation-list" id="conversationList">
+
+                    <p class="conversation-empty" id="conversationEmpty">
+                        No conversations yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <div class="sidebar-footer">
+
+                <div class="status-indicator"></div>
+
+                <div class="status-information">
+                    <span class="status-title">Qorvethyn</span>
+                    <span class="status-description">Personal AI Assistant</span>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <button class="menu-button"
+                        id="menuButton"
+                        aria-label="Open navigation menu">
+                    ☰
+                </button>
+
+                <div class="topbar-title">
+                    <span>Workspace</span>
+                    <span class="topbar-divider">/</span>
+                    <span class="current-page">Chat</span>
+                </div>
+
+                <div class="topbar-version">
+                    VERSION 0.1.0
+                </div>
+
+            </header>
+
+
+            <section class="chat-workspace" id="chatWorkspace">
+
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-symbol">
+
+                        <img
+                            src="{{ url_for('static', filename='Logo.png') }}"
+                            alt="Qorvethyn Logo">
+
+                    </div>
+
+                    <p class="welcome-label">
+                        PERSONAL AI ASSISTANT
+                    </p>
+
+                    <h1>
+                        Welcome to <span>Qorvethyn.</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Your personal space to think, explore,
+                        create and get things done.
+                    </p>
+
+                </div>
+
+
+                <div class="messages-container"
+                     id="messagesContainer">
+                </div>
+
+            </section>
+
+
+            <footer class="chat-footer">
+
+                <div class="message-box">
+
+                    <!-- Document attachment button -->
+                    <button
+                        type="button"
+                        id="attachFileButton"
+                        class="attach-file-button"
+                        title="Attach a PDF, Word or TXT document"
+                        aria-label="Attach a document">
+                        +
+                    </button>
+
+                    <!-- Hidden file selector -->
+                    <input
+                        type="file"
+                        id="documentInput"
+                        accept=".pdf,.docx,.txt"
+                        hidden>
+
+                    <textarea
+                        id="messageInput"
+                        placeholder="Message Qorvethyn..."
+                        rows="1"
+                        aria-label="Write a message">
+                    </textarea>
+
+                    <button id="sendButton"
+                            class="send-button"
+                            aria-label="Send message">
+                        ↑
+                    </button>
+
+                </div>
+
+                <!-- Displays selected document and upload status -->
+                <p
+                    id="attachmentStatus"
+                    style="display:none; font-size:12px; color:#A58D94; margin:8px 4px;">
+                </p>
+
+                <p class="input-disclaimer">
+                    Qorvethyn can make mistakes. Check important information.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+
+</html>
